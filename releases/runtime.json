@@ -1,11 +1,11 @@
 {
   "appId": "com.asun-labs.ez-tree",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "platforms": {
     "win32-x64": {
-      "url": "https://github.com/asun-labs/dsh-ez-tree/releases/download/v0.1.2/dsh-ez-tree-0.1.2-win32-x64.zip",
-      "sha256": "fc490b18e8800903f137ac58f7d49e678f53e3364939ff8e765daa96f341ea4f",
-      "bytes": 170943054,
+      "url": "https://github.com/asun-labs/dsh-ez-tree/releases/download/v0.1.3/dsh-ez-tree-0.1.3-win32-x64.zip",
+      "sha256": "4cf838fc463392f5eaa45af771119fe5bb28579314f6d27eeb32a06f7baee062",
+      "bytes": 170937154,
       "executable": "EZ-Tree.exe",
       "mcp": {
         "entry": "resources/app/lib/mcp/cli.mjs",
@@ -42,7 +42,7 @@
         {
           "path": "EZ-Tree.exe",
           "bytes": 250460672,
-          "sha256": "098305d94348fba86a7167c619d2aaf8ef04095c687b45f2a614aef8a1ef7023"
+          "sha256": "571c39d8d703160dc53ad80f7896d00fc69bdb1529c0978a25419cb26e43b0a3"
         },
         {
           "path": "ffmpeg.dll",
@@ -340,39 +340,9 @@
           "sha256": "ae36c4d010e0b3ce784568f34e12adb6824b997f1a9634173843e4bd3172985d"
         },
         {
-          "path": "resources/app/lib/desktop/licenses/@modelcontextprotocol-sdk-LICENSE",
-          "bytes": 1071,
-          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
-        },
-        {
-          "path": "resources/app/lib/desktop/licenses/ajv-formats-LICENSE",
-          "bytes": 1074,
-          "sha256": "9df3bb69929a3b650ed73b3bfa1756725aaff0ac296461605753547004eafeaf"
-        },
-        {
-          "path": "resources/app/lib/desktop/licenses/ajv-LICENSE",
-          "bytes": 1090,
-          "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
-        },
-        {
           "path": "resources/app/lib/desktop/licenses/dependencies.json",
           "bytes": 78,
           "sha256": "7c7ac0924084e41573f8e9e7d7f10fd08463c280c11948a800078d1a82bcde3a"
-        },
-        {
-          "path": "resources/app/lib/desktop/licenses/fast-deep-equal-LICENSE",
-          "bytes": 1074,
-          "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
-        },
-        {
-          "path": "resources/app/lib/desktop/licenses/fast-uri-LICENSE",
-          "bytes": 1813,
-          "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
-        },
-        {
-          "path": "resources/app/lib/desktop/licenses/json-schema-traverse-LICENSE",
-          "bytes": 1074,
-          "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
         },
         {
           "path": "resources/app/lib/desktop/licenses/zod-LICENSE",
@@ -380,19 +350,14 @@
           "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
         },
         {
-          "path": "resources/app/lib/desktop/licenses/zod-to-json-schema-LICENSE",
-          "bytes": 745,
-          "sha256": "80d3168ad2f70f6f5bb2ab22b23414707abf6f0a392034891481ae36a1a429d4"
-        },
-        {
           "path": "resources/app/lib/desktop/main.mjs",
           "bytes": 165834,
-          "sha256": "12ad34d1725ac3a7661f51cb5f62fbb14464c3c658de412180b7ca1e1a60b38f"
+          "sha256": "6921fe183e37e7e47a5a2234bfbeb246b81fe4dbb1337010459325e314ac4cb4"
         },
         {
           "path": "resources/app/lib/desktop/main.mjs.map",
           "bytes": 293412,
-          "sha256": "79c0d656ac04cfe89d57259b46c743e9037ac3773ee66625c33e8f5ba45c9c95"
+          "sha256": "df11e957f0f96f6923f529e4d0e49a202f121535b3f71dbaef2e5b0c93afc7e7"
         },
         {
           "path": "resources/app/lib/editor/ambience.mp3",
@@ -667,12 +632,12 @@
         {
           "path": "resources/app/lib/mcp/cli.mjs",
           "bytes": 766136,
-          "sha256": "a10d2388ade7a88b1091866cde3aa127eb24fca2a17c5f48a446880547d29d2f"
+          "sha256": "12358420d5469a2fd514180ec698e21b7c1e3881f06552c7020183dd3fad5977"
         },
         {
           "path": "resources/app/lib/mcp/cli.mjs.map",
           "bytes": 1259096,
-          "sha256": "0f6814d274b7d9b51bfec02f7afdc8e937e7f9c5fe188b33f2a874be68c030e0"
+          "sha256": "16505de589fe38fc5a40cd31cd0862cf40f987e4c2b8d118c03b179619aa7270"
         },
         {
           "path": "resources/app/lib/mcp/licenses/@modelcontextprotocol-sdk-LICENSE",
@@ -737,7 +702,7 @@
         {
           "path": "resources/app/package.json",
           "bytes": 304,
-          "sha256": "def26ef45f67c821a54145565e6627204e732dcf91801a3d7a6092991a8510ac"
+          "sha256": "f86badc2b9d508611d2643e0018ab3f2d95c8e14886f446115ccecfa2825f14f"
         },
         {
           "path": "resources/app/provenance.json",

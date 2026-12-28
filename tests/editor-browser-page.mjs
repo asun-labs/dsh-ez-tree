@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { setTimeout as pause } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
 import { ToolsService } from '@deepseek-ai/dsh-tools'
+import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
 import { ProjectStore } from '../plugin/projects.mjs'
 import { registerNativeEditor } from '../plugin/session-host.mjs'
 import { BrowserPageService } from '../plugin/browser-page-service.mjs'
@@ -20,6 +21,7 @@ await mkdir(workspace)
 const ctx = new Context()
 ctx.provide('systemPrompt', { tools() { return () => {} } })
 new ToolsService(ctx)
+ctx.tools.setRoot(new NativeToolRegistry())
 const providers = new Map()
 ctx.provide('skills', { registerProvider(factory) {
   const provider = factory({ signal: new AbortController().signal, invalidate() {} })

@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
 import { ToolsService } from '@deepseek-ai/dsh-tools'
+import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
 import { ProjectStore } from '../plugin/projects.mjs'
 import { registerNativeEditor } from '../plugin/session-host.mjs'
 
@@ -20,8 +21,10 @@ async function fixture(t, { managed = false, customized = false, native = false 
   const skillPath = join(root, 'skill/SKILL.md'), legacySkillPath = join(root, 'legacy.md')
   await mkdir(join(root, 'skill')); await writeFile(skillPath, newSkill); await writeFile(legacySkillPath, oldSkill)
   const ctx = new Context()
-  ctx.provide('systemPrompt', { tools() { return () => {} } })
+  let projectTools
+  ctx.provide('systemPrompt', { tools(project) { projectTools = project; return () => {} } })
   new ToolsService(ctx)
+  ctx.tools.setRoot(new NativeToolRegistry())
   const providers = new Map(), observers = new Set(), skillCalls = []
   let legacyEnabled = managed || customized
   const skills = {
@@ -56,7 +59,8 @@ async function fixture(t, { managed = false, customized = false, native = false 
   await editor.ready
   await pause(0)
   t.after(async () => { await editor.dispose(); store.dispose(); await ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  return { root, ctx, store, editor, agent, providers, skills, skillCalls, tool: name => ctx.tools.get(name),
+  return { root, ctx, store, editor, agent, providers, skills, skillCalls, schemas: () => projectTools({}).schemas,
+    tool: name => ctx.tools.get(name),
     execute: (name, args = {}) => ctx.tools.get(name).execute(args, { agent, signal: new AbortController().signal }),
     call: (action, payload) => editor.handle(action, payload, new AbortController().signal, owner),
     setAccount(value) { account = value; for (const observer of [...observers]) observer() },
@@ -85,7 +89,7 @@ async function open(f) {
 
 test('real native ToolsService accepts executable SDK schemas and builtin skill provider without an MCP install', async t => {
   const f = await fixture(t)
-  assert.deepEqual(f.ctx.tools.schemas().map(value => value.name).sort(), ['ez_tree_editor_export', 'ez_tree_editor_generate', 'ez_tree_editor_get', 'ez_tree_open_editor'])
+  assert.deepEqual(f.schemas().map(value => value.name).sort(), ['ez_tree_editor_export', 'ez_tree_editor_generate', 'ez_tree_editor_get', 'ez_tree_open_editor'])
   assert.equal(f.tool('ez_tree_editor_generate').parameters.properties.options.additionalProperties, true)
   assert.equal(f.tool('ez_tree_editor_export').output.schema.type, 'string')
   const [candidate] = await f.skills.list()
@@ -174,7 +178,7 @@ test('cancelled long-poll keeps the native string error-code contract and dispos
   assert.equal(result.error.code, 'cancelled')
   assert.equal(typeof result.error.code, 'string')
   await f.editor.dispose()
-  assert.equal(f.ctx.tools.schemas().length, 0)
+  assert.equal(f.ctx.tools.getAll().length, 0)
   assert.equal(f.providers.size, 0)
   assert.equal((await f.call('editorRead', { sessionId: f.agent.id })).error.code, 'disposed')
 })

@@ -21,7 +21,8 @@ async function fixture(t, version = VERSION) {
   for (const [path, data] of Object.entries(content)) { await safeDirectory(join(input, path, '..')); await writeFile(join(input, path), data) }
   const archive = join(root, 'runtime.zip')
   const source = 'import zipfile,os,sys\nwith zipfile.ZipFile(sys.argv[2],"w",compression=zipfile.ZIP_DEFLATED) as z:\n for base,dirs,files in os.walk(sys.argv[1]):\n  for f in files:\n   p=os.path.join(base,f);z.write(p,os.path.relpath(p,sys.argv[1]).replace(os.sep,"/"))'
-  execFileSync(process.platform === 'win32' ? 'py' : 'python3', [...(process.platform === 'win32' ? ['-3'] : []), '-c', source, input, archive], { windowsHide: true })
+  const python = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3')
+  execFileSync(python, [...(python === 'py' ? ['-3'] : []), '-c', source, input, archive], { windowsHide: true })
   const bytes = await readFile(archive)
   const release = { url: `https://github.com/asun-labs/dsh-ez-tree/releases/download/v${version}/dsh-ez-tree-${version}-${process.platform}-${process.arch}.zip`, sha256: sha(bytes), bytes: bytes.length, executable: 'EZ-Tree.exe',
     mcp: { entry: 'resources/app/lib/mcp/cli.mjs', env: { ELECTRON_RUN_AS_NODE: '1' } },
@@ -115,23 +116,23 @@ test('concurrent directory creation tolerates another successful creator', async
   assert.equal(new Set(results).size, 1)
 })
 
-async function withLegacy(t) {
-  const legacy = await fixture(t, '0.1.0')
+async function withLegacy(t, version = '0.1.0') {
+  const legacy = await fixture(t, version)
   const current = await fixture(t)
-  current.manager.legacyManifests = { '0.1.0': legacy.manifest }
-  const legacyDirectory = current.manager.runtimeDirectory('0.1.0')
+  current.manager.legacyManifests = { [version]: legacy.manifest }
+  const legacyDirectory = current.manager.runtimeDirectory(version)
   await extractVerified(legacy.archive, legacyDirectory, legacy.release.files)
   return { ...current, legacy, legacyDirectory }
 }
 
-test('verified historical installation stays usable through upgrade, including old MCP paths and project bytes', async t => {
-  const { manager, legacyDirectory } = await withLegacy(t)
+for (const version of ['0.1.0', '0.1.2']) test(`verified ${version} installation stays usable through upgrade, including old MCP paths and project bytes`, async t => {
+  const { manager, legacyDirectory } = await withLegacy(t, version)
   const old = await manager.descriptor()
-  assert.equal(old.version, '0.1.0')
+  assert.equal(old.version, version)
   assert.equal(old.command, join(legacyDirectory, 'EZ-Tree.exe'))
   const before = await manager.status()
   assert.equal(before.installed, true)
-  assert.equal(before.version, '0.1.0')
+  assert.equal(before.version, version)
   assert.equal(before.targetVersion, VERSION)
   assert.equal(before.updateAvailable, true)
   const project = join(manager.dataDirectory, 'projects', 'original.json')

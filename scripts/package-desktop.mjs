@@ -87,9 +87,9 @@ export async function packageDesktop({ skipBuild = false } = {}) {
   if (platform === 'darwin') return { verified: true, published: false, report, unpacked }
   const filename = `dsh-ez-tree-${manifest.version}-${platform}-${process.arch}.zip`
   const archive = resolve(root, 'dist', filename)
-  const python = platform === 'win32' ? 'py' : 'python3'
+  const python = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3')
   const script = 'import os,sys,zipfile\nroot,out=sys.argv[1:]\nwith zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for base,dirs,files in os.walk(root):\n  dirs.sort()\n  for f in sorted(files):\n   p=os.path.join(base,f);z.write(p,os.path.relpath(p,root).replace(os.sep,"/"))\n'
-  await run(python, [...(platform === 'win32' ? ['-3'] : []), '-c', script, unpacked, archive], { ...options, timeout: 600000 })
+  await run(python, [...(python === 'py' ? ['-3'] : []), '-c', script, unpacked, archive], { ...options, timeout: 600000 })
   const bytes = await readFile(archive)
   const release = { url: `https://github.com/asun-labs/dsh-ez-tree/releases/download/v${manifest.version}/${filename}`, sha256: createHash('sha256').update(bytes).digest('hex'),
     bytes: bytes.length, executable, mcp: { entry: mcpEntry, env: { ELECTRON_RUN_AS_NODE: '1' } }, files: await inventory(unpacked) }
